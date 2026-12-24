@@ -150,7 +150,7 @@ fun AppNavigation(
                     // Classic's tab card, after Chocola; Manga keeps its bottom bar and the desktop
                     // its sidebar.
                     val tabCardState = remember { KomiTabCardState() }
-                    val tabCard = tabCardState.takeIf { LocalPersonality.current is ClassicPersonality && !isDesktop() }
+                    val tabCard: KomiTabCardState? = null // Miuix UI uses a single bottom NavigationBar for all tabs
                     val currentScreen =
                         navController.currentBackStackEntryAsState().value.getCurrentScreen()
                     val showBottomBar =

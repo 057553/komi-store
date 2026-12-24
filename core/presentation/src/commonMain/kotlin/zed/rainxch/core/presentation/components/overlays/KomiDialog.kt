@@ -1,24 +1,17 @@
 package zed.rainxch.core.presentation.components.overlays
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import zed.rainxch.core.presentation.components.surfaces.KomiSurface
-import zed.rainxch.core.presentation.components.surfaces.KomiSurfaceElevation
-import zed.rainxch.core.presentation.locals.LocalPersonality
-import zed.rainxch.core.presentation.personality.ClassicPersonality
-import zed.rainxch.core.presentation.personality.MangaPersonality
+import top.yukonga.miuix.kmp.window.WindowDialog
 
 @Composable
 fun KomiDialog(
@@ -31,41 +24,26 @@ fun KomiDialog(
     text: (@Composable () -> Unit)? = null,
     properties: DialogProperties = DialogProperties(),
 ) {
-    when (LocalPersonality.current) {
-        is MangaPersonality -> {
-            Dialog(onDismissRequest = onDismissRequest, properties = properties) {
-                KomiSurface(
-                    modifier = modifier.fillMaxWidth(),
-                    elevation = KomiSurfaceElevation.Modal,
-                    contentPadding = PaddingValues(20.dp),
-                ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        icon?.invoke()
-                        title?.invoke()
-                        text?.invoke()
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-                        ) {
-                            dismissButton?.invoke()
-                            confirmButton()
-                        }
-                    }
-                }
+    WindowDialog(
+        show = true,
+        modifier = modifier.widthIn(max = 520.dp),
+        onDismissRequest = onDismissRequest,
+        enableWindowDim = true,
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            icon?.invoke()
+            title?.invoke()
+            text?.invoke()
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            ) {
+                dismissButton?.invoke()
+                confirmButton()
             }
-        }
-
-        is ClassicPersonality -> {
-            AlertDialog(
-                onDismissRequest = onDismissRequest,
-                confirmButton = confirmButton,
-                modifier = modifier,
-                dismissButton = dismissButton,
-                icon = icon,
-                title = title,
-                text = text,
-                properties = properties,
-            )
         }
     }
 }
@@ -77,20 +55,12 @@ fun KomiDialog(
     properties: DialogProperties = DialogProperties(),
     content: @Composable () -> Unit,
 ) {
-    Dialog(onDismissRequest = onDismissRequest, properties = properties) {
-        when (LocalPersonality.current) {
-            is MangaPersonality -> {
-                KomiSurface(
-                    modifier = modifier.fillMaxWidth(),
-                    elevation = KomiSurfaceElevation.Modal,
-                    contentPadding = PaddingValues(20.dp),
-                    content = content,
-                )
-            }
-
-            is ClassicPersonality -> {
-                Box(modifier = modifier) { content() }
-            }
-        }
+    WindowDialog(
+        show = true,
+        modifier = modifier.widthIn(max = 520.dp),
+        onDismissRequest = onDismissRequest,
+        enableWindowDim = true,
+    ) {
+        content()
     }
 }
