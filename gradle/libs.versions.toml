@@ -58,6 +58,8 @@ jsystemthemedetector = "3.9.1"
 work = "2.11.1"
 resources="1.12.2"
 
+# Miuix (HyperOS / MIUIX style Compose Multiplatform UI)
+miuix = "0.9.4"
 ktlint = "1.8.0"
 spotless = "8.10.4"
 detekt = "1.23.8"
@@ -182,6 +184,11 @@ markdown-renderer = { module = "com.mikepenz:multiplatform-markdown-renderer-m3"
 markdown-renderer-coil3 = { module = "com.mikepenz:multiplatform-markdown-renderer-coil3", version.ref = "markdownRenderer" }
 highlights = { module = "dev.snipme:highlights", version.ref = "highlights" }
 material-kolor = { module = "com.materialkolor:material-kolor", version.ref = "materialKolor" }
+
+# Miuix (HyperOS / MIUIX style Compose Multiplatform UI)
+miuix-ui = { module = "top.yukonga.miuix.kmp:miuix-ui", version.ref = "miuix" }
+miuix-preference = { module = "top.yukonga.miuix.kmp:miuix-preference", version.ref = "miuix" }
+miuix-icons-symbol = { module = "top.yukonga.miuix.kmp:miuix-icons-symbol", version.ref = "miuix" }
 
 # WorkManager
 androidx-work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }

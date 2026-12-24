@@ -25,6 +25,9 @@ kotlin {
                 implementation(libs.markdown.renderer.coil3)
                 implementation(libs.highlights)
                 implementation(libs.material.kolor)
+
+                implementation(libs.miuix.ui)
+                implementation(libs.miuix.icons.symbol)
             }
         }
 

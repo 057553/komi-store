@@ -1,88 +1,55 @@
 package zed.rainxch.core.presentation.components.progress
 
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.CircularWavyProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.LinearWavyProgressIndicator
-import androidx.compose.material3.LoadingIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.unit.dp
+import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
+import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
+import top.yukonga.miuix.kmp.basic.ProgressIndicatorDefaults
 import zed.rainxch.core.presentation.locals.LocalPersonality
-import zed.rainxch.core.presentation.personality.ClassicPersonality
-import zed.rainxch.core.presentation.personality.MangaPersonality
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun KomiCircularProgress(
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
 ) {
-    val personality = LocalPersonality.current
-    val resolved = if (color != Color.Unspecified) color else personality.colors.primary
-    when (personality) {
-        is MangaPersonality -> {
-            CircularProgressIndicator(
-                modifier = modifier,
-                color = resolved,
-                strokeWidth = 4.dp,
-                strokeCap = StrokeCap.Butt,
-            )
-        }
-
-        is ClassicPersonality -> {
-            CircularWavyProgressIndicator(
-                modifier = modifier,
-                color = resolved,
-            )
-        }
-    }
-}
-
-@Composable
-fun KomiCircularProgress(
-    progress: () -> Float,
-    modifier: Modifier = Modifier,
-    color: Color = Color.Unspecified,
-) {
-    val personality = LocalPersonality.current
-    val resolved = if (color != Color.Unspecified) color else personality.colors.primary
+    val resolved = if (color != Color.Unspecified) color else LocalPersonality.current.colors.primary
     CircularProgressIndicator(
-        progress = progress,
         modifier = modifier,
-        color = resolved,
-        strokeCap = if (personality is MangaPersonality) StrokeCap.Butt else StrokeCap.Round,
+        progress = null,
+        colors = ProgressIndicatorDefaults.progressIndicatorColors(foregroundColor = resolved),
     )
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun KomiCircularProgress(
+    progress: () -> Float,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified,
+) {
+    val resolved = if (color != Color.Unspecified) color else LocalPersonality.current.colors.primary
+    CircularProgressIndicator(
+        modifier = modifier,
+        progress = progress(),
+        colors = ProgressIndicatorDefaults.progressIndicatorColors(foregroundColor = resolved),
+    )
+}
+
 @Composable
 fun KomiLinearProgress(
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
 ) {
-    val personality = LocalPersonality.current
-    val resolved = if (color != Color.Unspecified) color else personality.colors.primary
-    when (personality) {
-        is MangaPersonality -> {
-            LinearProgressIndicator(
-                modifier = modifier,
-                color = resolved,
-                trackColor = personality.colors.surfaceVariant,
-                strokeCap = StrokeCap.Butt,
-            )
-        }
-
-        is ClassicPersonality -> {
-            LinearWavyProgressIndicator(
-                modifier = modifier,
-                color = resolved,
-            )
-        }
-    }
+    val resolved = if (color != Color.Unspecified) color else LocalPersonality.current.colors.primary
+    LinearProgressIndicator(
+        modifier = modifier,
+        progress = null,
+        colors =
+            ProgressIndicatorDefaults.progressIndicatorColors(
+                foregroundColor = resolved,
+                backgroundColor = LocalPersonality.current.colors.surfaceVariant,
+            ),
+    )
 }
 
 @Composable
@@ -91,25 +58,19 @@ fun KomiLinearProgress(
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
 ) {
-    val personality = LocalPersonality.current
-    val resolved = if (color != Color.Unspecified) color else personality.colors.primary
+    val resolved = if (color != Color.Unspecified) color else LocalPersonality.current.colors.primary
     LinearProgressIndicator(
-        progress = progress,
         modifier = modifier,
-        color = resolved,
-        trackColor = personality.colors.surfaceVariant,
-        strokeCap = if (personality is MangaPersonality) StrokeCap.Butt else StrokeCap.Round,
+        progress = progress(),
+        colors =
+            ProgressIndicatorDefaults.progressIndicatorColors(
+                foregroundColor = resolved,
+                backgroundColor = LocalPersonality.current.colors.surfaceVariant,
+            ),
     )
 }
 
-// A screen or panel waiting a few seconds for its content. Classic shows Material 3 Expressive's
-// shape-morphing indicator, Manga its ink spinner. Waits inside buttons and rows, and long ones
-// (sign-in, scans), stay on KomiCircularProgress.
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun KomiLoadingIndicator(modifier: Modifier = Modifier) {
-    when (val personality = LocalPersonality.current) {
-        is MangaPersonality -> KomiCircularProgress(modifier = modifier)
-        is ClassicPersonality -> LoadingIndicator(modifier = modifier, color = personality.colors.primary)
-    }
+    KomiCircularProgress(modifier = modifier)
 }

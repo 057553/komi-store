@@ -25,6 +25,10 @@ import zed.rainxch.core.presentation.personality.fonts.komiScriptForLanguageTag
 import zed.rainxch.core.presentation.personality.manga.withMangaFonts
 import zed.rainxch.core.presentation.personality.model.PersonalityColors
 import zed.rainxch.core.presentation.status.statusColors
+import top.yukonga.miuix.kmp.theme.Colors as MiuixColors
+import top.yukonga.miuix.kmp.theme.MiuixTheme as MiuixThemeProvider
+import top.yukonga.miuix.kmp.theme.darkColorScheme as miuixDarkColorScheme
+import top.yukonga.miuix.kmp.theme.lightColorScheme as miuixLightColorScheme
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -46,18 +50,21 @@ fun PersonalityTheme(
             is MangaPersonality -> resolved.colors.toMaterialColorScheme()
         }
     val typography = resolved.toMaterialTypography()
+    val miuixColors = resolved.colors.toMiuixColors()
     CompositionLocalProvider(
         LocalPersonality provides resolved,
         LocalStatusColors provides statusColors(resolved.colors.isDark),
         LocalContentColor provides resolved.colors.onBackground,
     ) {
-        when (resolved) {
-            is ClassicPersonality -> {
-                MaterialExpressiveTheme(colorScheme = colorScheme, typography = typography, content = content)
-            }
+        MiuixThemeProvider(colors = miuixColors) {
+            when (resolved) {
+                is ClassicPersonality -> {
+                    MaterialExpressiveTheme(colorScheme = colorScheme, typography = typography, content = content)
+                }
 
-            is MangaPersonality -> {
-                MaterialTheme(colorScheme = colorScheme, typography = typography, content = content)
+                is MangaPersonality -> {
+                    MaterialTheme(colorScheme = colorScheme, typography = typography, content = content)
+                }
             }
         }
     }
@@ -151,5 +158,52 @@ private fun PersonalityColors.toMaterialColorScheme(): ColorScheme {
         error = error,
         onError = onError,
         scrim = scrim,
+    )
+}
+
+// Maps Komi's personality palette onto Miuix's color scheme so that Miuix
+// components (Button, Switch, TextField, ...) follow the app's accent,
+// surfaces and dark/light mode.
+private fun PersonalityColors.toMiuixColors(): MiuixColors {
+    val base = if (isDark) miuixDarkColorScheme() else miuixLightColorScheme()
+    return base.copy(
+        primary = primary,
+        onPrimary = onPrimary,
+        primaryVariant = primary,
+        onPrimaryVariant = onPrimaryContainer,
+        primaryContainer = primaryContainer,
+        onPrimaryContainer = onPrimaryContainer,
+        secondary = surfaceContainerHigh,
+        onSecondary = onSurface,
+        secondaryVariant = surfaceContainer,
+        onSecondaryVariant = onSurface,
+        secondaryContainer = surfaceContainer,
+        onSecondaryContainer = onSurfaceVariant,
+        secondaryContainerVariant = surfaceContainer,
+        onSecondaryContainerVariant = onSurfaceVariant,
+        tertiaryContainer = primaryContainer,
+        onTertiaryContainer = onPrimaryContainer,
+        tertiaryContainerVariant = primaryContainer,
+        error = error,
+        onError = onError,
+        background = background,
+        onBackground = onBackground,
+        onBackgroundVariant = onSurfaceVariant,
+        surface = surface,
+        onSurface = onSurface,
+        surfaceVariant = surfaceVariant,
+        onSurfaceSecondary = onSurface.copy(alpha = 0.8f),
+        onSurfaceVariantSummary = onSurfaceVariant,
+        onSurfaceVariantActions = onSurfaceVariant.copy(alpha = 0.7f),
+        disabledOnSurface = disabledContent,
+        surfaceContainer = surfaceContainer,
+        onSurfaceContainer = onSurface,
+        onSurfaceContainerVariant = onSurfaceVariant,
+        surfaceContainerHigh = surfaceContainerHigh,
+        onSurfaceContainerHigh = onSurfaceVariant,
+        surfaceContainerHighest = surfaceContainerHigh,
+        onSurfaceContainerHighest = onSurface,
+        outline = outline,
+        dividerLine = divider,
     )
 }
