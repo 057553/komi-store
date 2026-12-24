@@ -4,7 +4,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -107,7 +106,7 @@ fun KomiListRow(
 }
 
 @Composable
-private fun RowScope.ListTrailing(trailing: KomiListTrailing) {
+private fun ListTrailing(trailing: KomiListTrailing) {
     when (trailing) {
         KomiListTrailing.Chevron -> {
             Icon(
