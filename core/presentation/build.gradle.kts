@@ -27,7 +27,6 @@ kotlin {
                 implementation(libs.material.kolor)
 
                 implementation(libs.miuix.ui)
-                implementation(libs.miuix.icons.symbol)
             }
         }
 
