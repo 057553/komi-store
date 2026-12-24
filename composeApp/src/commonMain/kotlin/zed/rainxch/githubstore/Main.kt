@@ -113,10 +113,15 @@ fun App(
 
     val personality =
         when (mainState.personality) {
+            // Manga skin is disabled in this Miuix build; both personalities
+            // use the Classic palette which is then rendered with MiuixTheme.
             AppPersonality.MANGA -> {
-                mangaPersonality(
-                    paper = mainState.mangaPaper.toMangaPaper(),
-                    accent = mainState.accent.toMangaAccent(),
+                val wallpaper = if (mainState.accent == AccentId.WALLPAPER) systemWallpaperColorScheme(resolvedDarkTheme) else null
+                classicPersonality(
+                    dark = resolvedDarkTheme,
+                    amoled = mainState.isAmoledTheme,
+                    accent = mainState.accent,
+                    wallpaper = wallpaper,
                 )
             }
 

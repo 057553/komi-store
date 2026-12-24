@@ -1,16 +1,10 @@
 package zed.rainxch.core.presentation.components.refresh
 
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
-import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
-import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import zed.rainxch.core.presentation.locals.LocalPersonality
+import top.yukonga.miuix.kmp.basic.PullToRefresh
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun KomiPullToRefresh(
     isRefreshing: Boolean,
@@ -18,22 +12,11 @@ fun KomiPullToRefresh(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    val colors = LocalPersonality.current.colors
-    val state = rememberPullToRefreshState()
-    PullToRefreshBox(
+    PullToRefresh(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
         modifier = modifier,
-        state = state,
-        indicator = {
-            PullToRefreshDefaults.Indicator(
-                state = state,
-                isRefreshing = isRefreshing,
-                modifier = Modifier.align(Alignment.TopCenter),
-                containerColor = colors.surface,
-                color = colors.primary,
-            )
-        },
-        content = content,
-    )
+    ) {
+        androidx.compose.foundation.layout.Box { content() }
+    }
 }

@@ -3,6 +3,8 @@ package zed.rainxch.core.presentation.components.overlays
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -48,7 +50,7 @@ fun KomiMenuList(
                             if (selected) {
                                 {
                                     top.yukonga.miuix.kmp.basic.Icon(
-                                        imageVector = androidx.compose.material.icons.Icons.Default.Check,
+                                        imageVector = Icons.Default.Check,
                                         contentDescription = null,
                                         modifier = Modifier.size(18.dp),
                                         tint = MiuixTheme.colorScheme.primary,
