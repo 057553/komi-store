@@ -195,20 +195,20 @@ private fun EmptyDetailPlaceholder(
             Icon(
                 imageVector = Icons.Outlined.OpenInBrowser,
                 contentDescription = null,
-                tint = MiuixTheme.colorScheme.onSurfaceVariant,
+                tint = MiuixTheme.colorScheme.onBackgroundVariant,
                 modifier = Modifier.size(56.dp),
             )
             Spacer(Modifier.height(14.dp))
             Text(
                 text = title,
                 
-                color = MiuixTheme.colorScheme.onSurfaceVariant,
+                color = MiuixTheme.colorScheme.onBackgroundVariant,
             )
             Spacer(Modifier.height(4.dp))
             Text(
                 text = subtitle,
                 
-                color = MiuixTheme.colorScheme.onSurfaceVariant,
+                color = MiuixTheme.colorScheme.onBackgroundVariant,
             )
         }
     }
