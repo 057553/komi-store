@@ -1,19 +1,24 @@
 package zed.rainxch.core.presentation.components.lists
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
-import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
@@ -53,6 +58,12 @@ fun KomiListContainer(
     Card(modifier = modifier.fillMaxWidth(), content = content)
 }
 
+/**
+ * A Miuix styled list row. Deliberately not built on Miuix BasicComponent:
+ * BasicComponent measures its end actions with intrinsic measurements, which
+ * crashes when the trailing slot holds a SubcomposeLayout based component
+ * (Miuix TabRow in KomiSegmented, lazy rows, ...).
+ */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun KomiListRow(
@@ -69,40 +80,61 @@ fun KomiListRow(
     showDivider: Boolean = false,
     trailing: @Composable (() -> Unit)? = null,
 ) {
-    val longPressModifier =
-        if (onLongClick != null) {
-            Modifier.combinedClickable(
-                enabled = enabled,
-                onClick = { onClick?.invoke() },
-                onLongClick = onLongClick,
-            )
-        } else {
-            Modifier
+    val clickModifier =
+        when {
+            onLongClick != null -> {
+                Modifier.combinedClickable(
+                    enabled = enabled,
+                    onClick = { onClick?.invoke() },
+                    onLongClick = onLongClick,
+                )
+            }
+
+            onClick != null -> {
+                Modifier.clickable(enabled = enabled, onClick = onClick)
+            }
+
+            else -> Modifier
         }
-    BasicComponent(
-        modifier = modifier.fillMaxWidth().then(longPressModifier),
-        title = title,
-        summary = subtitle,
-        startAction =
-            icon?.let {
-                {
-                    Icon(
-                        imageVector = it,
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                        tint =
-                            when {
-                                destructive -> MiuixTheme.colorScheme.error
-                                selected -> MiuixTheme.colorScheme.primary
-                                else -> MiuixTheme.colorScheme.onSurface
-                            },
-                    )
-                }
-            },
-        endActions = trailing?.let { { it() } },
-        onClick = if (onLongClick != null) null else onClick,
-        enabled = enabled,
-    )
+    val titleColor =
+        when {
+            destructive -> MiuixTheme.colorScheme.error
+            selected -> MiuixTheme.colorScheme.primary
+            else -> MiuixTheme.colorScheme.onSurface
+        }
+    Row(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .then(clickModifier)
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        icon?.let {
+            Icon(
+                imageVector = it,
+                contentDescription = null,
+                modifier = Modifier.size(24.dp),
+                tint = if (destructive) MiuixTheme.colorScheme.error else MiuixTheme.colorScheme.onSurface,
+            )
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                color = titleColor,
+                fontWeight = if (strong) FontWeight.SemiBold else null,
+                maxLines = 1,
+            )
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                )
+            }
+        }
+        trailing?.invoke()
+    }
 }
 
 @Composable
