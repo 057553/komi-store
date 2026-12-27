@@ -19,9 +19,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.OpenInBrowser
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import androidx.compose.runtime.Composable
 import zed.rainxch.core.presentation.components.bars.LocalTabCardSlot
 import androidx.compose.runtime.CompositionLocalProvider
@@ -195,20 +195,20 @@ private fun EmptyDetailPlaceholder(
             Icon(
                 imageVector = Icons.Outlined.OpenInBrowser,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.outline,
+                tint = MiuixTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(56.dp),
             )
             Spacer(Modifier.height(14.dp))
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                
+                color = MiuixTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(4.dp))
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.outline,
+                
+                color = MiuixTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

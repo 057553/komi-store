@@ -1,12 +1,12 @@
 package zed.rainxch.core.presentation.components.icon
 
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
 fun KomiIcon(
@@ -19,7 +19,7 @@ fun KomiIcon(
         imageVector = imageVector,
         contentDescription = contentDescription,
         modifier = modifier,
-        tint = if (tint != Color.Unspecified) tint else LocalContentColor.current,
+        tint = if (tint != Color.Unspecified) tint else MiuixTheme.colorScheme.onSurface,
     )
 }
 
@@ -34,6 +34,6 @@ fun KomiIcon(
         painter = painter,
         contentDescription = contentDescription,
         modifier = modifier,
-        tint = if (tint != Color.Unspecified) tint else LocalContentColor.current,
+        tint = if (tint != Color.Unspecified) tint else MiuixTheme.colorScheme.onSurface,
     )
 }

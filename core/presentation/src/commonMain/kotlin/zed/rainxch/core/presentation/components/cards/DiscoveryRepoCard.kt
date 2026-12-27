@@ -12,8 +12,8 @@ import androidx.compose.material.icons.filled.OpenInBrowser
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -130,7 +130,7 @@ fun DiscoveryRepoCard(
                 RepoActionRow(
                     label = stringResource(Res.string.hide_repository),
                     icon = Icons.Default.VisibilityOff,
-                    tint = MaterialTheme.colorScheme.error,
+                    tint = MiuixTheme.colorScheme.error,
                     onClick = {
                         showActions = false
                         hide()
@@ -160,7 +160,7 @@ private fun RepoActionRow(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = if (tint == Color.Unspecified) MaterialTheme.colorScheme.onSurface else tint,
+            tint = if (tint == Color.Unspecified) MiuixTheme.colorScheme.onSurface else tint,
             modifier = Modifier.size(22.dp),
         )
         KomiText(text = label, role = KomiTextRole.Body, color = tint)

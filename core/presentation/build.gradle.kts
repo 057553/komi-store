@@ -26,7 +26,7 @@ kotlin {
                 implementation(libs.highlights)
                 implementation(libs.material.kolor)
 
-                implementation(libs.miuix.ui)
+                api(libs.miuix.ui)
             }
         }
 

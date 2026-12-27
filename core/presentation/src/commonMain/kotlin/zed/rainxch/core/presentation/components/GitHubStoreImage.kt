@@ -5,10 +5,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.CircularWavyProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -23,7 +22,6 @@ import coil3.compose.rememberAsyncImagePainter
 import coil3.compose.rememberConstraintsSizeResolver
 import coil3.request.ImageRequest
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun GitHubStoreImage(
     imageModel: () -> Any?,
@@ -69,7 +67,7 @@ fun GitHubStoreImage(
                 Icon(
                     imageVector = Icons.Default.Warning,
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.error,
+                    tint = MiuixTheme.colorScheme.error,
                     modifier = Modifier.fillMaxSize(.5f),
                 )
             }
@@ -77,7 +75,7 @@ fun GitHubStoreImage(
 
         is AsyncImagePainter.State.Loading -> {
             Box(modifier = resolvedModifier, contentAlignment = Alignment.Center) {
-                if (showLoadingIndicator) CircularWavyProgressIndicator()
+                if (showLoadingIndicator) CircularProgressIndicator()
             }
         }
 
