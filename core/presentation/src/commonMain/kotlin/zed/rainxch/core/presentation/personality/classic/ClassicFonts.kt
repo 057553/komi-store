@@ -6,19 +6,13 @@ import zed.rainxch.core.presentation.personality.fonts.KomiFontFamily
 import zed.rainxch.core.presentation.personality.fonts.KomiScript
 import zed.rainxch.core.presentation.personality.model.PersonalityType
 
+// Miuix build: text uses the system font (MiSans on HyperOS) instead of the
+// bundled Nunito display face, so typography matches HyperOS rather than a
+// Material app with a rounded webfont.
 @Composable
-fun PersonalityType.withClassicFonts(script: KomiScript): PersonalityType {
-    val display = classicDisplayFamily(script)
-    return withFamilies(
-        display = display,
-        body = display,
+fun PersonalityType.withClassicFonts(script: KomiScript): PersonalityType =
+    withFamilies(
+        display = FontFamily.Default,
+        body = FontFamily.Default,
         mono = KomiFontFamily.geistMono(),
     )
-}
-
-@Composable
-private fun classicDisplayFamily(script: KomiScript): FontFamily =
-    when (script) {
-        KomiScript.Latin, KomiScript.Cyrillic -> KomiFontFamily.nunito()
-        else -> FontFamily.Default
-    }

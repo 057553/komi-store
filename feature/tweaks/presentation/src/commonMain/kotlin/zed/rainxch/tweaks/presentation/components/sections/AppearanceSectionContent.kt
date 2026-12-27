@@ -65,59 +65,39 @@ fun appearanceSectionContent(
 ) {
     val desktop = isDesktop()
     val displayModes = rememberDisplayModeOptions()
-    val amoledVisible = showsAmoledToggle(state.selectedPersonality, state.isDarkTheme)
+    // Miuix build: Manga personality is retired, so the Classic rules always apply.
+    val amoledVisible = state.isDarkTheme != false
     SettingsGroup(modifier = modifier) {
-        when (state.selectedPersonality) {
-            AppPersonality.MANGA -> {
-                SettingsRow(
-                    title = stringResource(Res.string.appearance_section_paper),
-                    trailing = {
-                        KomiSegmented(
-                            selected = state.mangaPaper,
-                            onSelect = { onAction(TweaksAction.OnMangaPaperSelected(it)) },
-                            size = KomiIconButtonSize.Sm,
-                            items =
-                                persistentListOf(
-                                    KomiSegmentedItem(value = MangaPaperId.DAY, title = stringResource(Res.string.paper_day)),
-                                    KomiSegmentedItem(value = MangaPaperId.NIGHT, title = stringResource(Res.string.paper_night)),
-                                    KomiSegmentedItem(value = MangaPaperId.NORD, title = stringResource(Res.string.paper_nord)),
-                                ),
-                        )
-                    },
+        // Miuix build: one theme only (the Manga personality is retired), so the
+        // mode row is always shown even if a Manga selection is still stored.
+        SettingsRow(
+            title = stringResource(Res.string.appearance_section_mode),
+            trailing = {
+                KomiSegmented(
+                    selected = isDarkToChoice(state.isDarkTheme),
+                    onSelect = { onAction(TweaksAction.OnDarkThemeChange(choiceToIsDark(it))) },
+                    size = KomiIconButtonSize.Sm,
+                    items =
+                        persistentListOf(
+                            KomiSegmentedItem(value = ModeChoice.LIGHT, title = stringResource(Res.string.theme_light)),
+                            KomiSegmentedItem(value = ModeChoice.DARK, title = stringResource(Res.string.theme_dark)),
+                            KomiSegmentedItem(value = ModeChoice.SYSTEM, title = stringResource(Res.string.theme_system)),
+                        ),
                 )
-            }
+            },
+        )
 
-            AppPersonality.CLASSIC -> {
-                SettingsRow(
-                    title = stringResource(Res.string.appearance_section_mode),
-                    trailing = {
-                        KomiSegmented(
-                            selected = isDarkToChoice(state.isDarkTheme),
-                            onSelect = { onAction(TweaksAction.OnDarkThemeChange(choiceToIsDark(it))) },
-                            size = KomiIconButtonSize.Sm,
-                            items =
-                                persistentListOf(
-                                    KomiSegmentedItem(value = ModeChoice.LIGHT, title = stringResource(Res.string.theme_light)),
-                                    KomiSegmentedItem(value = ModeChoice.DARK, title = stringResource(Res.string.theme_dark)),
-                                    KomiSegmentedItem(value = ModeChoice.SYSTEM, title = stringResource(Res.string.theme_system)),
-                                ),
-                        )
-                    },
-                )
-
-                if (amoledVisible) {
-                    SettingsRow(
-                        title = stringResource(Res.string.amoled_black_theme),
-                        subtitle = stringResource(Res.string.amoled_black_description),
-                        trailing = {
-                            KomiSwitch(
-                                checked = state.isAmoledThemeEnabled,
-                                onCheckedChange = { onAction(TweaksAction.OnAmoledThemeToggled(it)) },
-                            )
-                        },
+        if (amoledVisible) {
+            SettingsRow(
+                title = stringResource(Res.string.amoled_black_theme),
+                subtitle = stringResource(Res.string.amoled_black_description),
+                trailing = {
+                    KomiSwitch(
+                        checked = state.isAmoledThemeEnabled,
+                        onCheckedChange = { onAction(TweaksAction.OnAmoledThemeToggled(it)) },
                     )
-                }
-            }
+                },
+            )
         }
 
         // How Explore, Top Charts and Search lay out repositories.

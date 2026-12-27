@@ -54,26 +54,9 @@ fun AppearanceHeadline(
 ) {
     SettingsGroup(modifier = modifier) {
         Column(modifier = Modifier.padding(start = 15.dp, end = 15.dp, top = 16.dp, bottom = 17.dp)) {
-            HeadlineLabel(latin = "Personality", slot = TweaksDecorSlot.Personality)
-            Row(
-                modifier = Modifier.padding(top = 11.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                PersonalityTile(
-                    kind = AppPersonality.MANGA,
-                    selected = personality == AppPersonality.MANGA,
-                    onClick = { onPersonalitySelected(AppPersonality.MANGA) },
-                    modifier = Modifier.weight(1f),
-                )
-                PersonalityTile(
-                    kind = AppPersonality.CLASSIC,
-                    selected = personality == AppPersonality.CLASSIC,
-                    onClick = { onPersonalitySelected(AppPersonality.CLASSIC) },
-                    modifier = Modifier.weight(1f),
-                )
-            }
-
-            HeadlineLabel(latin = "Accent", slot = TweaksDecorSlot.Accent, modifier = Modifier.padding(top = 18.dp))
+            // Miuix build: the Classic / Manga personality picker is gone — the app
+            // ships one Miuix theme, so only the accent colour remains configurable.
+            HeadlineLabel(latin = "Accent", slot = TweaksDecorSlot.Accent)
             AccentRow(accent = accent, onAccentSelected = onAccentSelected, modifier = Modifier.padding(top = 10.dp))
         }
     }
